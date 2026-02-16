@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Бронирования{% endblock %}
+
+{% block content %}
+<h1>Бронирования</h1>
+
+<form method="get" class="uk-margin">
+    <div class="uk-grid uk-grid-small" uk-grid>
+        <div class="uk-width-1-4@m">
+            <label>Фильтр по статусу:</label>
+            <select name="filter_status" class="uk-select">
+                <option value="">Все статусы</option>
+                {% for status in statuses %}
+                <option value="{{ status.id }}" {% if filter_status == status.id|stringformat:"s" %}selected{% endif %}>
+                    {{ status.title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="uk-width-1-4@m">
+            <label>Фильтр по дате заезда:</label>
+            <input type="date" name="filter_check_in" class="uk-input" value="{{ filter_check_in }}">
+        </div>
+        <div class="uk-width-1-4@m">
+            <label>Фильтр по дате выезда:</label>
+            <input type="date" name="filter_check_out" class="uk-input" value="{{ filter_check_out }}">
+        </div>
+        <div class="uk-width-1-4@m uk-flex uk-flex-bottom">
+            <button type="submit" class="uk-button uk-button-primary uk-width-1-1">Применить фильтр</button>
+        </div>
+    </div>
+</form>
+
+<div class="uk-card uk-card-default uk-margin-bottom">
+    <div class="uk-card-header">
+        <h3>Добавить бронирование</h3>
+    </div>
+    <div class="uk-card-body">
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="uk-margin">
+                <label>{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% endfor %}
+            <button type="submit" class="uk-button uk-button-primary">Добавить</button>
+        </form>
+    </div>
+</div>
+
+<table class="uk-table uk-table-striped uk-margin-top">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Гость</th>
+            <th>Номер</th>
+            <th>Дата заезда</th>
+            <th>Дата выезда</th>
+            <th>Статус</th>
+            <th>Сотрудник</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for habitation in habitation_list %}
+        <tr>
+            <td>{{ habitation.id }}</td>
+            <td>{{ habitation.client.fio }}</td>
+            <td>{{ habitation.room.number }} ({{ habitation.room.category.title }})</td>
+            <td>{{ habitation.arrival_date }}</td>
+            <td>{{ habitation.departure_date }}</td>
+            <td>{{ habitation.status.title }}</td>
+            <td>{{ habitation.employee.fio }}</td>
+            <td>
+                <a href="{% url 'yapp:edit_habitation' habitation.id %}"
+                  class="uk-button uk-button-primary uk-button-small"
+                  style="margin-right: 5px;">
+                  <i class="fas fa-edit"></i> Редактировать
+               </a>
+                <form method="post" style="display: inline-block;">
+                    {% csrf_token %}
+                    <input type="hidden" name="delete_id" value="{{ habitation.id }}">
+                    <button type="submit" class="uk-button uk-button-danger uk-button-small" onclick="return confirm('Удалить бронирование?')">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">Нет бронирований.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

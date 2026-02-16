@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать номер{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-bed"></i>
+        <span>Редактирование номера (ID: {{ room_id }})</span>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label">Этаж</label>
+                    {{ form.floor }}
+                    {% if form.floor.errors %}
+                        <div class="uk-text-danger">{{ form.floor.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Номер</label>
+                    {{ form.number }}
+                    {% if form.number.errors %}
+                        <div class="uk-text-danger">{{ form.number.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Категория</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <div class="uk-text-danger">{{ form.category.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Статус</label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                        <div class="uk-text-danger">{{ form.status.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="uk-flex uk-flex-between uk-margin-top">
+                <button type="submit" class="uk-button uk-button-primary uk-button-small">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+                <a href="{% url 'yapp:rooms' %}" class="uk-button uk-button-danger uk-button-small">
+                    <i class="fas fa-ban"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

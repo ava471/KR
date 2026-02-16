@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать гостя{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-edit"></i>
+        <span>{{ page_subtitle }}</span>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label">ФИО</label>
+                    {{ form.fio }}
+                    {% if form.fio.errors %}
+                        <div class="uk-text-danger">{{ form.fio.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Дата рождения</label>
+                    {{ form.birthdate }}
+                    {% if form.birthdate.errors %}
+                        <div class="uk-text-danger">{{ form.birthdate.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Адрес проживания</label>
+                    {{ form.residential_address }}
+                    {% if form.residential_address.errors %}
+                        <div class="uk-text-danger">{{ form.residential_address.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Паспорт</label>
+                    {{ form.passport_serial_number }}
+                    {% if form.passport_serial_number.errors %}
+                        <div class="uk-text-danger">{{ form.passport_serial_number.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Телефон</label>
+                    {{ form.telephone }}
+                    {% if form.telephone.errors %}
+                        <div class="uk-text-danger">{{ form.telephone.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="uk-text-danger">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="uk-flex uk-flex-between uk-margin-top">
+                <button type="submit" class="uk-button uk-button-primary uk-button-small">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+                <a href="{% url 'yapp:guests' %}" class="uk-button uk-button-danger uk-button-small">
+                    <i class="fas fa-ban"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="uk-grid uk-grid-large" uk-grid>
+    <div class="uk-width-1-3@m">
+        <div class="uk-card uk-card-default uk-card-body">
+            <h3>Свободные номера</h3>
+            <p>На текущий момент в гостинице свободно <strong>{{ free_rooms_count }}</strong> номеров.</p>
+            <p>Категории: Стандарт ({{ standard_rooms }}), Полулюкс ({{ premium_rooms }}), Люкс ({{ luxury_rooms }}), Семейный ({{ family_rooms }}), Эконом ({{ economy_rooms }})</p>
+        </div>
+    </div>
+    <div class="uk-width-1-3@m">
+        <div class="uk-card uk-card-default uk-card-body">
+            <h3>Активные бронирования</h3>
+            <p>Всего активных бронирований: <strong>{{ active_bookings_count }}</strong></p>
+            <p>Завтра заселяется: <strong>{{ tomorrow_check_ins }}</strong> гостей</p>
+            <p>Завтра выезжает: <strong>{{ tomorrow_check_outs }}</strong> гостей</p>
+        </div>
+    </div>
+    <div class="uk-width-1-3@m">
+        <div class="uk-card uk-card-default uk-card-body">
+            <h3>Доход за сегодня</h3>
+            <p>Общий доход: <strong>{{ today_revenue }} ₽</strong></p>
+            <p>Предполагаемый доход на сегодня: <strong>{{ active_today }} ₽</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="uk-margin-top">
+    <a href="{% url 'yapp:generate_report' %}" class="uk-button uk-button-primary uk-button-large uk-width-1-1">
+        <i class="fas fa-file-excel"></i> Создать отчет по бронированиям
+    </a>
+</div>
+{% endblock %}

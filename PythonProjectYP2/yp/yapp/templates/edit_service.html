@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать услугу{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-concierge-bell"></i>
+        <span>Редактирование услуги (ID: {{ service_id }})</span>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label">Название</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                        <div class="uk-text-danger">{{ form.title.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Стоимость</label>
+                    {{ form.cost }}
+                    {% if form.cost.errors %}
+                        <div class="uk-text-danger">{{ form.cost.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="uk-flex uk-flex-between uk-margin-top">
+                <button type="submit" class="uk-button uk-button-primary uk-button-small">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+                <a href="{% url 'yapp:additional_services' %}" class="uk-button uk-button-danger uk-button-small">
+                    <i class="fas fa-ban"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
